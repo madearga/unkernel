@@ -18,17 +18,27 @@ rilis GitHub upstream lewat mirror `mirror.unkernel.dev` (dipilih oleh
    (butuh `pnpm-lock.yaml` dan `pnpm-workspace.yaml` di akar repo).
 6. Deploy. Node 24 dan pnpm 12.14.0 diambil dari `web/package.json`.
 
-Hasil: `https://<proyek>.vercel.app`. Pakai URL `*.vercel.app` dulu: mirror
-hanya mengizinkan origin `unkernel.dev`, localhost, LAN, dan `*.vercel.app`.
+Hasil: `https://<proyek>.vercel.app`. Domain kustom juga bisa: mirror rilis
+(kernel + image) menjawab `access-control-allow-origin: *` (dicek 2026-12-02).
 
-## Internet di dalam Linux-nya
+## Yang jalan tanpa setting tambahan
 
-Browser tidak bisa membuka TCP, jadi guest lewat **Wisp proxy**. Proxy bawaan
-menolak origin asing. Supaya `apk add`/`apt` jalan di domainmu:
+Boot, desktop, terminal, filesystem, penyimpanan di browser.
+
+## Yang butuh jaringan: `apt`, `apk`, aplikasi desktop, `curl`
+
+Tanpa setting tambahan semuanya gagal di origin lain:
+- mirror paket Debian (`mirror.unkernel.dev/deb`) menjawab 403 untuk origin
+  selain `unkernel.dev`, `localhost`, `unkernel.vercel.app`;
+- proxy Wisp bawaan proyek menolak origin asing.
+
+Supaya jalan:
 
 1. Jalankan Wisp proxy sendiri (mis. di VPS, `wisp.argakuka.com`, wss://).
 2. Di Vercel → Settings → Environment Variables tambah
    `KW_WISP=wss://wisp.argakuka.com/`, lalu deploy ulang.
+3. Buka dengan `?routes=0` supaya `deb.debian.org` lewat proxy, bukan lewat
+   mirror yang menolak origin Anda.
 
 ## Update ke rilis baru
 
