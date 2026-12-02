@@ -7,16 +7,15 @@ Kernel dan image distro **tidak** ikut di-host. Saat build, halaman memakai
 rilis GitHub upstream lewat mirror `mirror.unkernel.dev` (dipilih oleh
 `KW_KERNEL_RELEASE` di `web/vercel.json`).
 
-## Import sekali
+## Project Vercel (sudah dibuat)
 
-1. vercel.com/new → import `madearga/unkernel`.
-2. **Production Branch:** `vercel`.
-3. **Root Directory:** `web`.
-4. **Framework Preset:** Other. Build Command `pnpm build`, Output Directory
-   `.vercel/output/static` (sudah tertulis di `web/vercel.json`, biasanya terisi otomatis).
-5. Biarkan **Include source files outside of the Root Directory** aktif
-   (butuh `pnpm-lock.yaml` dan `pnpm-workspace.yaml` di akar repo).
-6. Deploy. Node 24 dan pnpm 12.14.0 diambil dari `web/package.json`.
+- Tim `argakukas-projects`, project `unkernel`, terhubung ke repo ini (GitHub).
+- Production Branch `vercel`, Root Directory `web`, Node 24. Push ke `vercel` = deploy otomatis.
+- URL produksi: lihat `vercel project inspect unkernel` atau dashboard.
+- Kalau membuat project baru: Framework Preset **Other**. Build Command,
+  Output Directory, dan rilis kernel sudah tertulis di `web/vercel.json`.
+- Biarkan **Include source files outside of the Root Directory** aktif
+  (butuh `pnpm-lock.yaml` dan `pnpm-workspace.yaml` di akar repo).
 
 Hasil: `https://<proyek>.vercel.app`. Domain kustom juga bisa: mirror rilis
 (kernel + image) menjawab `access-control-allow-origin: *` (dicek 2026-12-02).
