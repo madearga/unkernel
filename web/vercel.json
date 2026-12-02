@@ -1,0 +1,11 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": null,
+	"buildCommand": "pnpm build",
+	"outputDirectory": ".vercel/output/static",
+	"build": {
+		"env": {
+			"KW_KERNEL_RELEASE": "v0.3.0-261130-3ef745b"
+		}
+	}
+}
