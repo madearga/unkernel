@@ -11,7 +11,7 @@ rilis GitHub upstream lewat mirror `mirror.unkernel.dev` (dipilih oleh
 
 - Tim `argakukas-projects`, project `unkernel`, terhubung ke repo ini (GitHub).
 - Production Branch `vercel`, Root Directory `web`, Node 24. Push ke `vercel` = deploy otomatis.
-- URL produksi: lihat `vercel project inspect unkernel` atau dashboard.
+- URL produksi: **https://unkernel-jade.vercel.app** (dicek 2026-12-02: boot Debian 13 dalam 4,8 detik).
 - Kalau membuat project baru: Framework Preset **Other**. Build Command,
   Output Directory, dan rilis kernel sudah tertulis di `web/vercel.json`.
 - Biarkan **Include source files outside of the Root Directory** aktif
